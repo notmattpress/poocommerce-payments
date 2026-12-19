@@ -2,7 +2,7 @@
 /**
  * Class WCPay_Multi_Currency_Utils_Tests
  *
- * @package WooCommerce\Payments\Tests
+ * @package PooCommerce\Payments\Tests
  */
 
 /**
@@ -140,11 +140,11 @@ class WCPay_Multi_Currency_Utils_Tests extends WCPAY_UnitTestCase {
 
 	public function provider_is_admin_request(): array {
 		return [
-			'checkout action without checkout fields' => [ true, [ 'action' => 'woocommerce_checkout' ], [], false ],
-			'place order posted to another action'    => [ true, [ 'action' => 'heartbeat' ], [ 'woocommerce_checkout_place_order' => '1' ], false ],
-			'update totals posted without an action'  => [ true, [], [ 'woocommerce_checkout_update_totals' => '1' ], false ],
-			'wp-admin add order item AJAX'            => [ true, [ 'action' => 'woocommerce_add_order_item' ], [], true ],
-			'checkout fields posted outside AJAX'     => [ false, [], [ 'woocommerce_checkout_place_order' => '1' ], true ],
+			'checkout action without checkout fields' => [ true, [ 'action' => 'poocommerce_checkout' ], [], false ],
+			'place order posted to another action'    => [ true, [ 'action' => 'heartbeat' ], [ 'poocommerce_checkout_place_order' => '1' ], false ],
+			'update totals posted without an action'  => [ true, [], [ 'poocommerce_checkout_update_totals' => '1' ], false ],
+			'wp-admin add order item AJAX'            => [ true, [ 'action' => 'poocommerce_add_order_item' ], [], true ],
+			'checkout fields posted outside AJAX'     => [ false, [], [ 'poocommerce_checkout_place_order' => '1' ], true ],
 		];
 	}
 }
