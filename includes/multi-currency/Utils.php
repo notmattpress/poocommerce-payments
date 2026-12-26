@@ -2,7 +2,7 @@
 /**
  * Class Utils
  *
- * @package WooCommerce\Payments\Utils
+ * @package PooCommerce\Payments\Utils
  */
 
 namespace WCPay\MultiCurrency;
@@ -111,11 +111,11 @@ class Utils {
 	}
 
 	/**
-	 * Checks if is a wp-admin request, as is_admin() reports it, unless WooCommerce processes it as a storefront checkout.
+	 * Checks if is a wp-admin request, as is_admin() reports it, unless PooCommerce processes it as a storefront checkout.
 	 *
-	 * The is_admin() function is also true on AJAX endpoints such as admin-ajax.php, where WooCommerce processes a checkout too:
-	 * WC_AJAX::checkout() for `action=woocommerce_checkout`, and WC_Form_Handler::checkout_action() for any AJAX
-	 * request that posts `woocommerce_checkout_place_order` or `woocommerce_checkout_update_totals`. Those are the
+	 * The is_admin() function is also true on AJAX endpoints such as admin-ajax.php, where PooCommerce processes a checkout too:
+	 * WC_AJAX::checkout() for `action=poocommerce_checkout`, and WC_Form_Handler::checkout_action() for any AJAX
+	 * request that posts `poocommerce_checkout_place_order` or `poocommerce_checkout_update_totals`. Those are the
 	 * only callers of WC_Checkout::process_checkout(). Such a checkout gets the same currency and prices as one sent
 	 * to `?wc-ajax=checkout`. Every other AJAX request, wp-admin's own included, is still an admin request.
 	 *
@@ -130,12 +130,12 @@ class Utils {
 			return true;
 		}
 
-		// Only identifies the request, comparing `action` as admin-ajax.php dispatches it. WooCommerce verifies the
+		// Only identifies the request, comparing `action` as admin-ajax.php dispatches it. PooCommerce verifies the
 		// checkout nonce when it processes the checkout.
 		// phpcs:disable WordPress.Security.NonceVerification
-		$is_checkout = ( isset( $_REQUEST['action'] ) && 'woocommerce_checkout' === $_REQUEST['action'] )
-			|| isset( $_POST['woocommerce_checkout_place_order'] )
-			|| isset( $_POST['woocommerce_checkout_update_totals'] );
+		$is_checkout = ( isset( $_REQUEST['action'] ) && 'poocommerce_checkout' === $_REQUEST['action'] )
+			|| isset( $_POST['poocommerce_checkout_place_order'] )
+			|| isset( $_POST['poocommerce_checkout_update_totals'] );
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		return ! $is_checkout;
@@ -193,7 +193,7 @@ class Utils {
 	 * @return bool True if the request is a Store API batch request, false otherwise.
 	 */
 	public static function is_store_batch_request(): bool {
-		// @TODO We should move to a more robust way of getting to the route, like WC is doing in the StoreAPI library. https://github.com/woocommerce/woocommerce/blob/9ac48232a944baa2dbfaa7dd47edf9027cca9519/plugins/woocommerce/src/StoreApi/Authentication.php#L15-L15
+		// @TODO We should move to a more robust way of getting to the route, like WC is doing in the StoreAPI library. https://github.com/poocommerce/poocommerce/blob/9ac48232a944baa2dbfaa7dd47edf9027cca9519/plugins/poocommerce/src/StoreApi/Authentication.php#L15-L15
 		if ( isset( $_REQUEST['rest_route'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$rest_route = sanitize_text_field( $_REQUEST['rest_route'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.NonceVerification
 		} else {

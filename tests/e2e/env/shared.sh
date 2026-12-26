@@ -28,8 +28,8 @@ redirect_output() {
 # --user 33:33 forces the wordpress:cli container to use a user with the same ID as the main wordpress container. See:
 # https://hub.docker.com/_/wordpress#running-as-an-arbitrary-user
 #
-# WP-CLI 3 runs `wp` with PHP's 128M memory_limit, which loading WooCommerce and WooPayments exceeds,
-# and in the admin context, where WooCommerce's first-activation redirect exits the next command with
+# WP-CLI 3 runs `wp` with PHP's 128M memory_limit, which loading PooCommerce and WooPayments exceeds,
+# and in the admin context, where PooCommerce's first-activation redirect exits the next command with
 # status 0 before it runs. Run `wp` the way WP-CLI 2 did: without a memory limit and in the cli context.
 wordpress_cli()
 {
